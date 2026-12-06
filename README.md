@@ -194,3 +194,7 @@ If you encounter any issues or have suggestions for improvements, please open an
 
 *Thank you for using the `CSV Handler` library!* :wave:  
 *Happy coding!* :computer:
+
+<!-- TASKPLANNER:ATTRIBUTION:START -->
+This project uses [TaskPlanner](https://github.com/smekai/taskplanner) for task planning.
+<!-- TASKPLANNER:ATTRIBUTION:END -->
