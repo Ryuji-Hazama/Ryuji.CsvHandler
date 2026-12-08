@@ -6,6 +6,26 @@ I will show you about my `CSV Handler` library for `C#` programming language in 
 
 BTW, I don't care if you are bored or not about this README file :zany_face:
 
+- [CSV Handler](#csv-handler)
+  - [:memo: Overview](#memo-overview)
+    - [:sparkles: Core Features](#sparkles-core-features)
+    - [:page\_facing\_up: Supported Formats](#page_facing_up-supported-formats)
+  - [:package: Importing the Library to Your Project](#package-importing-the-library-to-your-project)
+    - [From NuGet](#from-nuget)
+    - [From Source](#from-source)
+    - [From DLL](#from-dll)
+  - [:gear: Usage](#gear-usage)
+    - [Adding the using Directive](#adding-the-using-directive)
+    - [:open\_file\_folder: Initialization](#open_file_folder-initialization)
+    - [:outbox\_tray: Reading CSV Files](#outbox_tray-reading-csv-files)
+    - [:inbox\_tray: Writing CSV Files](#inbox_tray-writing-csv-files)
+  - [:warning: Exceptions](#warning-exceptions)
+  - [:package: Build a DLL](#package-build-a-dll)
+    - [:hammer\_and\_wrench: Using Visual Studio](#hammer_and_wrench-using-visual-studio)
+    - [:computer: Using Command Line (dotnet CLI)](#computer-using-command-line-dotnet-cli)
+  - [:bulb: Contributing](#bulb-contributing)
+  - [:email: Issues](#email-issues)
+
 ## :memo: Overview
 
 The `CSV Handler` is a `C#` library designed to facilitate reading from and writing to CSV (Comma-Separated Values) files. It provides a simple and efficient way to handle CSV data, allowing developers to easily manipulate and process tabular data in their applications.
@@ -15,19 +35,59 @@ The `CSV Handler` is a `C#` library designed to facilitate reading from and writ
 - **Read CSV Files**: Load data from CSV files into a structured format for easy access and manipulation.
 - **Write CSV Files**: Save data to CSV files, with options to overwrite or append to existing files.
 
-## :arrow_down: Clone the Repository
+### :page_facing_up: Supported Formats
 
-Clone the repository using the following command:
-
-```bash
-git clone https://github.com/Ryuji-Hazama/CsvHandler.git
-```
+- **CSV Files**: Comma-Separated Values (CSV) format based on [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180).
+- **Delimiters**: Comma (`,`), Tab (`\t`), Semicolon (`;`), and Pipe (`|`).
+  - Or you can specify a custom delimiter.
+- **New Lines**: CRLF (`\r\n`), CR (`\r`), and LF (`\n`).
 
 ## :package: Importing the Library to Your Project
 
 To use the `CSV Handler` library in your `C#` project, follow these steps:
 
-### :arrow_down: Import Library to Your Local `C#` Project
+### From NuGet
+
+Install the `Ryuji.CsvHandler` package from NuGet using the following command:
+
+```bash
+dotnet add package Ryuji.CsvHandler
+```
+
+or manually add the following to your `.csproj` file:
+
+```xml
+<ItemGroup>
+    <PackageReference Include="Ryuji.CsvHandler" Version="0.1.1" />
+    <!-- Replace 0.1.1 with the version you want to install. -->
+</ItemGroup>
+```
+
+Or if you are using Visual Studio, open the NuGet Package Manager and search for `Ryuji.CsvHandler`.
+
+### From Source
+
+1. **Clone the Repository**: Clone the repository using the following command:
+
+   ```bash
+   git clone https://github.com/Ryuji-Hazama/CsvHandler.git
+   ```
+
+2. **Add Project Reference**: Add a reference to `Ryuji.CsvHandler.csproj` in your local `C#` project.
+
+   ```bash
+   dotnet add reference path/to/Ryuji.CsvHandler/Ryuji.CsvHandler.csproj
+   ```
+
+   or manually add the following to your `.csproj` file:
+
+   ```xml
+   <ItemGroup>
+       <ProjectReference Include="path\to\Ryuji.CsvHandler\Ryuji.CsvHandler.csproj" />
+   </ItemGroup>
+   ```
+
+### From DLL
 
 1. **Download the Library**: Ensure you have the `CSV Handler` library files or the compiled DLL available.
 2. **Add Reference**: In your local `C#` project, add a reference to the `CSV Handler` library.
@@ -48,21 +108,15 @@ To use the `CSV Handler` library in your `C#` project, follow these steps:
           </ItemGroup>
           ```
 
-            or
-
-          ```xml
-          <ItemGroup>
-              <ProjectReference Include="path\to\CsvHandlerProject.csproj" />
-          </ItemGroup>
-          ```
-
-3. **Using the Library**: In your `C#` code files, include the necessary `using` directive to access the `CSV Handler` functionality:
-
-   ```csharp
-   using CsvHandler; // Replace with the actual namespace of the `CSV Handler` library
-   ```
-
 ## :gear: Usage
+
+### Adding the using Directive
+
+Add the following `using` directive to your C# code files:
+
+```csharp
+using Ryuji.CsvHandler;
+```
 
 ### :open_file_folder: Initialization
 
@@ -101,7 +155,7 @@ List<List<string>> Read(
 example:
 
 ```csharp
-using CsvHandler;
+using Ryuji.CsvHandler;
 
 class Program
 {
@@ -134,7 +188,7 @@ void Write(
 example:
 
 ```csharp
-using CsvHandler;
+using Ryuji.CsvHandler;
 
 class Program
 {

@@ -6,6 +6,25 @@
 
 ちなみに、この`README`ファイルが退屈かどうかは気にしません :zany_face:
 
+- [CSV Handler](#csv-handler)
+  - [:memo: 概要](#memo-概要)
+    - [:sparkles: 主な機能](#sparkles-主な機能)
+    - [:page\_facing\_up: 対応フォーマット](#page_facing_up-対応フォーマット)
+  - [:package: プロジェクトにライブラリをインポートする](#package-プロジェクトにライブラリをインポートする)
+    - [NuGetから](#nugetから)
+    - [ソースから](#ソースから)
+    - [DLLから](#dllから)
+  - [:gear: 使用方法](#gear-使用方法)
+    - [:open\_file\_folder: 初期化](#open_file_folder-初期化)
+    - [:outbox\_tray: CSVファイルの読み込み](#outbox_tray-csvファイルの読み込み)
+    - [:inbox\_tray: CSVファイルの書き込み](#inbox_tray-csvファイルの書き込み)
+  - [:warning: 例外](#warning-例外)
+  - [:package: DLLのビルド](#package-dllのビルド)
+    - [:hammer\_and\_wrench: `Visual Studio` を使用する場合](#hammer_and_wrench-visual-studio-を使用する場合)
+    - [:computer: コマンドラインを使用する場合 (dotnet CLI)](#computer-コマンドラインを使用する場合-dotnet-cli)
+  - [:bulb: 貢献](#bulb-貢献)
+  - [:email: お問い合わせ](#email-お問い合わせ)
+
 ## :memo: 概要
 
 `CSV Handler`は、CSV（カンマ区切り値）ファイルの読み書きを容易にするために設計された`C#`ライブラリです。CSV データを簡単に処理する方法を提供し、開発者がアプリケーション内で表形式のデータを簡単に操作およびプロセスできるようにします。
@@ -15,19 +34,59 @@
 - **CSVファイルの読み込み**: CSVファイルからデータを構造化形式にロードして、簡単にアクセスして操作できます。
 - **CSVファイルの書き込み**: CSVファイルにデータを保存し、既存ファイルを上書きまたは追加するオプションがあります。
 
-## :arrow_down: リポジトリのクローン
+### :page_facing_up: 対応フォーマット
 
-以下のコマンドを使用してリポジトリをクローンしてください。
-
-```bash
-git clone https://github.com/Ryuji-Hazama/CsvHandler.git
-```
+- **CSVファイル**: [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180)に基づくカンマ区切り値（CSV）形式。
+- **区切り文字**: カンマ（`,`）、タブ（`\t`）、セミコロン（`;`）、パイプ（`|`）。
+  - または、カスタムの区切り文字を指定できます。
+- **改行コード**: CRLF（`\r\n`）、CR（`\r`）、LF（`\n`）。
 
 ## :package: プロジェクトにライブラリをインポートする
 
 `C#`プロジェクトで`CSV Handler`ライブラリを使用するには、以下の手順に従ってください。
 
-### :arrow_down: ローカル`C#`プロジェクトにライブラリをインポート
+### NuGetから
+
+以下のコマンドを使用して、NuGetから`Ryuji.CsvHandler`パッケージをインストールします。
+
+```bash
+dotnet add package Ryuji.CsvHandler
+```
+
+または、以下を`.csproj`ファイルに手動で追加します。
+
+```xml
+<ItemGroup>
+    <PackageReference Include="Ryuji.CsvHandler" Version="0.1.1" />
+    <!-- 0.1.1をインストールしたいバージョンに置き換えてください。 -->
+</ItemGroup>
+```
+
+または、Visual Studioを使用している場合は、NuGetパッケージマネージャーを開いて`Ryuji.CsvHandler`を検索します。
+
+### ソースから
+
+1. **リポジトリをクローン**: 以下のコマンドを使用してリポジトリをクローンします。
+
+   ```bash
+   git clone https://github.com/Ryuji-Hazama/CsvHandler.git
+   ```
+
+2. **プロジェクト参照を追加**: ローカルの`C#`プロジェクトに`Ryuji.CsvHandler.csproj`への参照を追加します。
+
+   ```bash
+   dotnet add reference path/to/Ryuji.CsvHandler/Ryuji.CsvHandler.csproj
+   ```
+
+   または、以下を`.csproj`ファイルに手動で追加します。
+
+   ```xml
+   <ItemGroup>
+       <ProjectReference Include="path\to\Ryuji.CsvHandler\Ryuji.CsvHandler.csproj" />
+   </ItemGroup>
+   ```
+
+### DLLから
 
 1. **ライブラリをダウンロード**: `CSV Handler`ライブラリファイルまたはコンパイル済みDLLが利用可能であることを確認します。
 2. **参照を追加**: ローカル`C#`プロジェクトで、`CSV Handler`ライブラリへの参照を追加します。

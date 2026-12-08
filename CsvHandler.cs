@@ -1,7 +1,7 @@
-using CsvHandler.Options;
+using Ryuji.CsvHandler.Options;
 using System.Text;
 
-namespace CsvHandler;
+namespace Ryuji.CsvHandler;
 
 public class CsvHandler : ICsvHandler
 {

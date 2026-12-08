@@ -1,4 +1,4 @@
-namespace CsvHandler;
+namespace Ryuji.CsvHandler;
 
 public class HandlerExceptions : Exception
 {

@@ -1,4 +1,4 @@
-namespace CsvHandler.Options;
+namespace Ryuji.CsvHandler.Options;
 
 public class Delimiter
 {
