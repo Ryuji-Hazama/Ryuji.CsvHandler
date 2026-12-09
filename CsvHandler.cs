@@ -9,7 +9,7 @@ public class CsvHandler : ICsvHandler
 
     const string DEFAULT_ENCODING = "UTF-8";
     const string DEFAULT_DELIMITER = ",";
-    public const string KEY_ROW_INDEX = "row_index";
+    public const string KEY_ROW_INDEX = "row_index,";   // I think no one will use comma in the column name
 
     #endregion Constants
 
@@ -110,6 +110,8 @@ public class CsvHandler : ICsvHandler
     /// <exception cref="HandlerExceptions.InvalidCSVException"></exception>
     public List<Dictionary<string, string>> ReadAsDictionaryList()
     {
+        // TODO: Consider adding row index will be optional in the dictionary output, controlled by a parameter.
+
         List<Dictionary<string, string>> result = new List<Dictionary<string, string>>();
         List<List<string>> data_rows = Read(true);
         int header_count = Header.Count;
@@ -153,6 +155,8 @@ public class CsvHandler : ICsvHandler
     /// <exception cref="HandlerExceptions">Thrown when an error occurs while writing to the CSV file.</exception>
     public void Write(List<List<string>> data_rows, Options.NewLine? new_line = null, Options.WriteMode write_mode = Options.WriteMode.Overwrite, bool write_header = true, bool force_double_quotes = false)
     {
+        // TODO: Why not accept List<List<object>> for more flexibility?
+
         StreamWriter? writer = null;
 
         try
