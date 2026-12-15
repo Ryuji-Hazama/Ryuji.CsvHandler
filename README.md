@@ -1,6 +1,9 @@
 # CSV Handler
 
-[Japanese](README_ja.md) | [English](README.md)
+![NuGet Version](https://img.shields.io/nuget/v/Ryuji.CsvHandler)
+![NuGet Prerelease](https://img.shields.io/nuget/vpre/Ryuji.CsvHandler)
+![NuGet Downloads](https://img.shields.io/nuget/dt/Ryuji.CsvHandler)
+![GitHub Last Commit](https://img.shields.io/github/last-commit/Ryuji-Hazama/Ryuji.CsvHandler)
 
 I will show you about my `CSV Handler` library for `C#` programming language in this README file.
 
@@ -350,6 +353,10 @@ If you encounter any issues or have suggestions for improvements, please open an
 *Thank you for using the `CSV Handler` library!* :wave:  
 *Happy coding!* :computer:
 
+---
+
 <!-- TASKPLANNER:ATTRIBUTION:START -->
 This project uses [TaskPlanner](https://github.com/smekai/taskplanner) for task planning.
 <!-- TASKPLANNER:ATTRIBUTION:END -->
+
+Check [develop](https://github.com/Ryuji-Hazama/Ryuji.CsvHandler/tree/develop) branch for the latest task planning updates.
