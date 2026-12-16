@@ -8,7 +8,7 @@
     <PackageTags>CSV;Handler;Library;data</PackageTags>
     <Authors>Ryuji Hazama</Authors>
     <Copyright>Copyright © 2026 Ryuji Hazama</Copyright>
-    <Version>0.1.1</Version>
+    <Version>0.2.0</Version>
     <RepositoryUrl>https://github.com/Ryuji-Hazama/Ryuji.CsvHandler</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/Ryuji-Hazama/Ryuji.CsvHandler</PackageProjectUrl>

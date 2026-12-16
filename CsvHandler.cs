@@ -205,6 +205,23 @@ public class CsvHandler : ICsvHandler
         }
     }
 
+    /// <summary>
+    /// Writes the provided data rows to the CSV file, where each row is represented as a list of objects.
+    /// </summary>
+    /// <param name="data_rows">The list of rows to write to the CSV file, where each row is represented as a list of objects.</param>
+    /// <param name="new_line">The newline character to use for writing the rows. If null, the default newline character is used.</param>
+    /// <param name="write_mode">The mode in which to write to the file (Overwrite or Append).</param>
+    /// <param name="write_header">Whether to write the header row to the file.</param>
+    /// <param name="force_double_quotes">Whether to force double quotes around all values.</param>
+    /// <remarks>
+    /// This method converts all objects in the provided data rows to their string representations before writing them to the CSV file.
+    /// </remarks>
+    public void Write(List<List<object>> data_rows, Options.NewLine? new_line = null, Options.WriteMode write_mode = Options.WriteMode.Overwrite, bool write_header = true, bool force_double_quotes = false)
+    {
+        List<List<string>> string_data_rows = data_rows.Select(row => row.Select(obj => obj?.ToString() ?? string.Empty).ToList()).ToList();
+        Write(string_data_rows, new_line, write_mode, write_header, force_double_quotes);
+    }
+
     #endregion Public Methods
 
     #region Private Helper Methods
@@ -429,13 +446,27 @@ public interface ICsvHandler
     /// <summary>
     /// Writes the provided data rows to the CSV file, either overwriting or appending based on the specified file mode.
     /// </summary>
-    /// <param name="data_rows">The list of rows to write to the CSV file.</param>
+    /// <param name="data_rows">The list of rows to write to the CSV file, where each row is represented as a list of strings.</param>
     /// <param name="new_line">The newline character to use.</param>
     /// <param name="file_mode">The write mode, either overwrite or append.</param>
     /// <param name="write_header">Indicates whether to write the header row.</param>
     /// <param name="force_double_quotes">Indicates whether to force double quotes around all values.</param>
     /// <exception cref="HandlerExceptions">Thrown when an error occurs while writing to the CSV file.</exception>
     void Write(List<List<string>> data_rows, NewLine? new_line = null, WriteMode write_mode = WriteMode.Overwrite, bool write_header = true, bool force_double_quotes = false);
+
+    /// <summary>
+    /// Writes the provided data rows to the CSV file, where each row is represented as a list of objects.
+    /// </summary>
+    /// <param name="data_rows">The list of rows to write to the CSV file, where each row is represented as a list of objects.</param>
+    /// <param name="new_line">The newline character to use for writing the rows. If null, the default newline character is used.</param>
+    /// <param name="write_mode">The mode in which to write to the file (Overwrite or Append).</param>
+    /// <param name="write_header">Whether to write the header row to the file.</param>
+    /// <param name="force_double_quotes">Whether to force double quotes around all values.</param>
+    /// <remarks>
+    /// This method converts all objects in the provided data rows to their string representations before writing them to the CSV file.
+    /// </remarks>
+    /// <exception cref="HandlerExceptions">Thrown when an error occurs while writing to the CSV file.</exception>
+    void Write(List<List<object>> data_rows, NewLine? new_line = null, WriteMode write_mode = WriteMode.Overwrite, bool write_header = true, bool force_double_quotes = false);
 }
 
 #endregion ICsvHandler Interface
