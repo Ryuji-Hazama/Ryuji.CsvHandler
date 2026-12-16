@@ -4,3 +4,7 @@
 *.bundle
 
 releases/
+docs/
+
+AGENTS.md
+CLAUDE.md
