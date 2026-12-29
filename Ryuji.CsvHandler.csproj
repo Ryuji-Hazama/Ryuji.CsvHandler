@@ -1,19 +1,24 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <!-- Target and framework settings -->
     <TargetFrameworks>net10.0;net8.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+
+    <!-- Package metadata -->
     <Description>A CSV handling library for .NET</Description>
     <PackageTags>CSV;Handler;Library;data</PackageTags>
     <Authors>Ryuji Hazama</Authors>
     <Copyright>Copyright © 2026 Ryuji Hazama</Copyright>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
+
+    <!-- Repository and project URLs -->
     <RepositoryUrl>https://github.com/Ryuji-Hazama/Ryuji.CsvHandler</RepositoryUrl>
-    <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/Ryuji-Hazama/Ryuji.CsvHandler</PackageProjectUrl>
-    <PublishSingleFile>true</PublishSingleFile>
-    <SelfContained>true</SelfContained>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryBranch>master</RepositoryBranch>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
   </PropertyGroup>
 
   <PropertyGroup>

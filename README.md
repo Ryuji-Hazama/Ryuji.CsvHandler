@@ -5,6 +5,8 @@
 ![NuGet Downloads](https://img.shields.io/nuget/dt/Ryuji.CsvHandler)
 ![GitHub Last Commit](https://img.shields.io/github/last-commit/Ryuji-Hazama/Ryuji.CsvHandler)
 
+**Caution**: **This library will be outdated.** Latest updates will be available on [Ryuji.App.Core](https://nuget.org/packages/Ryuji.App.Core).
+
 I will show you about my `CSV Handler` library for `C#` programming language in this README file.
 
 BTW, I don't care if you are bored or not about this README file :zany_face:
@@ -75,7 +77,7 @@ Or if you are using Visual Studio, open the NuGet Package Manager and search for
 1. **Clone the Repository**: Clone the repository using the following command:
 
    ```bash
-   git clone https://github.com/Ryuji-Hazama/CsvHandler.git
+   git clone https://github.com/Ryuji-Hazama/Ryuji.CsvHandler.git
    ```
 
 2. **Add Project Reference**: Add a reference to `Ryuji.CsvHandler.csproj` in your local `C#` project.
@@ -107,8 +109,8 @@ Or if you are using Visual Studio, open the NuGet Package Manager and search for
 
           ```xml
           <ItemGroup>
-              <Reference Include="CsvHandler">
-                  <HintPath>path\to\CsvHandler.dll</HintPath>
+              <Reference Include="Ryuji.CsvHandler">
+                  <HintPath>path\to\Ryuji.CsvHandler.dll</HintPath>
               </Reference>
           </ItemGroup>
           ```
