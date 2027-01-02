@@ -11,6 +11,7 @@
     <PackageTags>CSV;Handler;Library;data</PackageTags>
     <PackageIcon>icon.png</PackageIcon>
     <Authors>Ryuji Hazama</Authors>
+    <Product>Ryuji.CsvHandler</Product>
     <Copyright>Copyright © 2026 Ryuji Hazama</Copyright>
     <Version>0.2.2</Version>
 
@@ -38,6 +39,7 @@
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
     <None Include="LICENSE" Pack="true" PackagePath="\" />
+    <None Include="icon.png" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>
