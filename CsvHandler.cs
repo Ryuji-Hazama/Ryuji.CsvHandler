@@ -3,12 +3,18 @@ using System.Text;
 
 namespace Ryuji.CsvHandler;
 
+/// <summary>
+/// Handles reading and writing CSV files with configurable options such as encoding, delimiter, newline characters, and header management.
+/// </summary>
 public class CsvHandler : ICsvHandler
 {
     #region Constants
 
     const string DEFAULT_ENCODING = "UTF-8";
     const string DEFAULT_DELIMITER = ",";
+    /// <summary>
+    /// The key used to represent the row index in the CSV data.
+    /// </summary>
     public const string KEY_ROW_INDEX = "row_index,";   // I think no one will use comma in the column name
 
     #endregion Constants
@@ -45,11 +51,29 @@ public class CsvHandler : ICsvHandler
 
     #region Class members
 
+    /// <summary>
+    /// The name of the CSV file being handled.
+    /// </summary>
     public string File_Name { get; set; }
+    /// <summary>
+    /// The encoding used when reading or writing the CSV file.
+    /// </summary>
     public Encoding File_Encoding { get; set; }
+    /// <summary>
+    /// The delimiter used to separate values in the CSV file.
+    /// </summary>
     public string Csv_Delimiter { get; set; }
+    /// <summary>
+    /// Indicates whether the CSV file has a header row.
+    /// </summary>
     public bool Has_Header { get; set; }
+    /// <summary>
+    /// The list of header column names.
+    /// </summary>
     public List<string> Header { get; set; }
+    /// <summary>
+    /// The newline character(s) used in the CSV file.
+    /// </summary>
     public string New_Line { get; set; }
 
     #endregion Class members
@@ -151,7 +175,9 @@ public class CsvHandler : ICsvHandler
     /// </summary>
     /// <param name="data_rows">The list of rows to write to the CSV file.</param>
     /// <param name="new_line">The newline character to use.</param>
-    /// <param name="file_mode">The write mode, either overwrite or append.</param>
+    /// <param name="write_mode">The write mode, either overwrite or append.</param>
+    /// <param name="write_header">Indicates whether to write the header row to the CSV file.</param>
+    /// <param name="force_double_quotes">Indicates whether to force all values to be wrapped in double quotes.</param>
     /// <exception cref="HandlerExceptions">Thrown when an error occurs while writing to the CSV file.</exception>
     public void Write(List<List<string>> data_rows, Options.NewLine? new_line = null, Options.WriteMode write_mode = Options.WriteMode.Overwrite, bool write_header = true, bool force_double_quotes = false)
     {
@@ -354,6 +380,7 @@ public class CsvHandler : ICsvHandler
     /// Joins a list of strings into a single string using the specified delimiter, handling quotes and escaping as necessary.
     /// </summary>
     /// <param name="row">The list of strings representing a row in the CSV file.</param>
+    /// <param name="force_double_quotes">Indicates whether to force all values to be wrapped in double quotes.</param>
     /// <returns>A single string representing the joined row.</returns>
     private string JoinRow(List<string> row, bool force_double_quotes)
     {
@@ -437,7 +464,6 @@ public interface ICsvHandler
     /// <summary>
     /// Reads the CSV file and returns its contents as a dictionary, where the keys are the header columns and the values are the corresponding row values.
     /// </summary>
-    /// <param name="skip_header">Indicates whether the first row is a header and should be skipped.</param>
     /// <returns>A list of dictionaries, where each dictionary represents a row with header columns as keys.</returns>
     /// <exception cref="HandlerExceptions.InvalidArgumentException"></exception>
     /// <exception cref="HandlerExceptions.InvalidCSVException"></exception>
@@ -448,7 +474,7 @@ public interface ICsvHandler
     /// </summary>
     /// <param name="data_rows">The list of rows to write to the CSV file, where each row is represented as a list of strings.</param>
     /// <param name="new_line">The newline character to use.</param>
-    /// <param name="file_mode">The write mode, either overwrite or append.</param>
+    /// <param name="write_mode">The write mode, either overwrite or append.</param>
     /// <param name="write_header">Indicates whether to write the header row.</param>
     /// <param name="force_double_quotes">Indicates whether to force double quotes around all values.</param>
     /// <exception cref="HandlerExceptions">Thrown when an error occurs while writing to the CSV file.</exception>
